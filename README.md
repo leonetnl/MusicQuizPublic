@@ -127,7 +127,24 @@ Een eigen server kan ook: `npm ci && npm start` achter een proxy met https die W
 
 ## Zelf vragen maken
 
-Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `name`, `genres`, `decennia` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
+Elk `.js`-bestand in deze mappen is een hele quiz. Het spel vindt ze vanzelf bij het starten:
+
+| Map | Voor | In git |
+|---|---|---|
+| `content/packs/` | de quizzen die bij het spel horen | ja |
+| `content/community/` | quizzen van anderen, via een pull request | ja |
+| `content/custom/` | je eigen quizzen | nee |
+
+Kopieer `content/packs/kerst-2026.js` naar `content/custom/`, pas `name`, `genres`, `decennia` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
+
+Gebruik je [Claude Code](https://claude.com/claude-code)? Open het in deze map en typ:
+
+- `/eigen-quiz-hulp`: jij kiest de nummers en vragen, Claude zoekt alles op en schrijft het bestand.
+- `/eigen-quiz-maken over de jaren 90`: Claude maakt de hele quiz, zonder de antwoorden te verklappen. Je kunt dus zelf meespelen.
+
+Zonder Claude helpt `node dev/quiz.js`: `zoek "toto africa"` geeft het nummer van een fragment, `clip <id>` test een YouTube-clip en `check content/custom/mijn-quiz.js` kijkt je hele quiz na. Die laatste toont ook de antwoorden.
+
+Een quiz is code die op je computer draait. Zet dus alleen bestanden in deze mappen van mensen die je vertrouwt.
 
 - Soorten vragen: `choice`, `cover`, `typed`, `buzzer`, `year`, `order`, `memory`. Met `stake` wordt er eerst ingezet.
 - `genres` en `decennia` zijn `'alle'` of een lijst, zoals `['metal']` of `['80', '90']`. Ze staan bij het kiezen onder de naam.
@@ -137,7 +154,7 @@ Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `
 
 ## Een quiz nakijken
 
-Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz. Het spel zelf hoeft niet te draaien.
+Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz, en met `npm run controle content/custom/mijn-quiz.js` naar je eigen quiz. Het spel zelf hoeft niet te draaien.
 
 - Speel per vraag de clip of het fragment af, net als op de tv, en daarna de onthulling. Het antwoord blijft verborgen tot je op **Onthulling** klikt. Ook de naam van de vraag zie je dan pas, of als je een oordeel geeft, want die verklapt vaak al iets.
 - Bij Zing door speelt **Laatste 4 seconden** alleen het eind, om te horen of het fragment op de goede tel stopt. **Reserve** laat horen wat er klinkt als YouTube uitvalt.

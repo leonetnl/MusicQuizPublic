@@ -9,7 +9,7 @@ import { WebSocketServer } from 'ws';
 import QRCode from 'qrcode';
 import { screens } from '../content/show.js';
 import { Game } from './game.js';
-import { loadPacks } from './packs.js';
+import { loadAll } from './packs.js';
 import { resolveTracks, wanted } from './media.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,7 +30,7 @@ const lan = () => Object.values(networkInterfaces()).flat().filter(a => a.family
   .sort((a, b) => b.startsWith('192.168.') - a.startsWith('192.168.'));
 
 await mkdir(FOTOS, { recursive: true });
-const laadPacks = () => loadPacks(path.join(ROOT, 'content/packs'));
+const laadPacks = () => loadAll(path.join(ROOT, 'content'));
 const zoekTracks = packs => resolveTracks([...packs.flatMap(p => p.questions), ...Object.values(screens).map(s => ({ media: s }))], path.join(DATA, 'tracks.json'));
 const packs = await laadPacks(), tracks = await zoekTracks(packs);
 /** Alles voor de demo en de controlepagina. Bij het nakijken telkens vers, zodat nieuwe en herstelde pakketten er na vernieuwen bij staan. */

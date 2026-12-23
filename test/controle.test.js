@@ -4,7 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { loadPacks } from '../server/packs.js';
+import { loadAll, loadPacks } from '../server/packs.js';
 import { wanted } from '../server/media.js';
 import { norm } from '../server/scoring.js';
 import { screens } from '../content/show.js';
@@ -14,7 +14,7 @@ const ROOT = path.join(import.meta.dirname, '..'), packs = await loadPacks(path.
 test('nakijken laat de foto\'s van de demo staan', async t => {
   const data = await mkdtemp(path.join(tmpdir(), 'plaat-')), foto = 'a'.repeat(32) + '.jpg';
   await mkdir(path.join(data, 'fotos-demo')); await writeFile(path.join(data, 'fotos-demo', foto), 'x');
-  const ids = wanted([...packs.flatMap(p => p.questions), ...Object.values(screens).map(media => ({ media }))]);
+  const ids = wanted([...(await loadAll(path.join(ROOT, 'content'))).flatMap(p => p.questions), ...Object.values(screens).map(media => ({ media }))]);
   await writeFile(path.join(data, 'tracks.json'), JSON.stringify(Object.fromEntries(ids.map(i => [i, { url: 'x', art: 'x', name: 'x' }])))); // niets ophalen bij Apple
   const kind = spawn(process.execPath, ['dev/start-controle.js', '7-ruimte'], { cwd: ROOT, env: { ...process.env, NODE_ENV: '', DEMO_PORT: 20000 + Math.floor(Math.random() * 20000), DATA_DIR: data }, stdio: ['ignore', 'pipe', 'inherit'] });
   t.after(async () => { kind.kill(); await rm(data, { recursive: true, force: true }); });

@@ -3,4 +3,6 @@ data/
 .env
 avatars/*
 !avatars/LEESMIJ.txt
+content/custom/*
+!content/custom/README.md
 .DS_Store

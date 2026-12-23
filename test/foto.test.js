@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { WebSocket } from 'ws';
-import { loadPacks } from '../server/packs.js';
+import { loadAll } from '../server/packs.js';
 import { wanted } from '../server/media.js';
 import { screens } from '../content/show.js';
 
@@ -26,7 +26,7 @@ const post = (kaartje, body = JPG) => fetch(URL_ + '/foto', { method: 'POST', he
 
 test('eigen foto: alleen met kaartje, alleen je eigen, en weg als de speler weg is', async t => {
   const data = await mkdtemp(path.join(tmpdir(), 'plaat-')), fotos = () => readdir(path.join(data, 'fotos'));
-  const ids = wanted([...(await loadPacks(path.join(ROOT, 'content/packs'))).flatMap(p => p.questions), ...Object.values(screens).map(media => ({ media }))]);
+  const ids = wanted([...(await loadAll(path.join(ROOT, 'content'))).flatMap(p => p.questions), ...Object.values(screens).map(media => ({ media }))]);
   await writeFile(path.join(data, 'tracks.json'), JSON.stringify(Object.fromEntries(ids.map(i => [i, { url: 'x', art: 'x', name: 'x' }])))); // niets ophalen bij Apple
   const kind = spawn(process.execPath, ['server/index.js'], { cwd: ROOT, env: { ...process.env, DEMO: '', PORT, DATA_DIR: data, JOIN_PASSWORD: 'test', HOST_PASSWORD: 'baas', PUBLIC_URL: '' }, stdio: ['ignore', 'pipe', 'inherit'] });
   const open = [];
