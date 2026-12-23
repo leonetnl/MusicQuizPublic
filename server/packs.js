@@ -1,5 +1,5 @@
 // Vragenpakketten: elk .js-bestand in content/packs is een hele quiz.
-import { readdir } from 'node:fs/promises';
+import { readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -40,7 +40,8 @@ export async function loadPacks(dir) {
   const packs = [];
   for (const f of (await readdir(dir)).filter(f => f.endsWith('.js')).sort()) {
     try {
-      const m = await import(pathToFileURL(path.join(dir, f)).href), id = f.slice(0, -3);
+      const file = path.join(dir, f), { mtimeMs } = await stat(file); // de tijd in het adres: na een wijziging leest Node het bestand opnieuw
+      const m = await import(pathToFileURL(file).href + '?v=' + mtimeMs), id = f.slice(0, -3);
       check(m);
       packs.push({ id, name: m.name ?? id, soort: soort(m), title: m.title ?? 'Plaat voor je kop', subtitle: m.subtitle ?? '', rounds: m.rounds, games: m.games, questions: m.questions });
     } catch (e) { console.error('Pakket ' + f + ' overgeslagen:', e.message); }

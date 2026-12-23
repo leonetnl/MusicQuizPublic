@@ -22,15 +22,22 @@ const JOIN = (!DEMO && process.env.JOIN_PASSWORD) || 'kerstplaat';
 const PIN = (!DEMO && process.env.HOST_PASSWORD) || String(randomInt(100000, 999999));
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
-const FOTOS = path.resolve(DATA, DEMO ? 'fotos-demo' : 'fotos'); // foto's die spelers zelf maken of kiezen
+const CONTROLE = DEMO && process.env.CONTROLE; // npm run controle: een quiz nakijken
+const FOTOS = path.resolve(DATA, CONTROLE ? 'fotos-controle' : DEMO ? 'fotos-demo' : 'fotos'); // foto's die spelers zelf maken of kiezen
 const MAX_PLAYERS = 24, MAX_FOTO = 600e3;
 /** Adressen van deze computer op het eigen netwerk; gewone thuisadressen eerst. */
 const lan = () => Object.values(networkInterfaces()).flat().filter(a => a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')).map(a => a.address)
   .sort((a, b) => b.startsWith('192.168.') - a.startsWith('192.168.'));
 
 await mkdir(FOTOS, { recursive: true });
-const packs = await loadPacks(path.join(ROOT, 'content/packs'));
-const tracks = await resolveTracks([...packs.flatMap(p => p.questions), ...Object.values(screens).map(s => ({ media: s }))], path.join(DATA, 'tracks.json'));
+const laadPacks = () => loadPacks(path.join(ROOT, 'content/packs'));
+const zoekTracks = packs => resolveTracks([...packs.flatMap(p => p.questions), ...Object.values(screens).map(s => ({ media: s }))], path.join(DATA, 'tracks.json'));
+const packs = await laadPacks(), tracks = await zoekTracks(packs);
+/** Alles voor de demo en de controlepagina. Bij het nakijken telkens vers, zodat nieuwe en herstelde pakketten er na vernieuwen bij staan. */
+async function demoConfig() {
+  const nu = CONTROLE ? await laadPacks() : packs, per = f => Object.fromEntries(nu.map(p => [p.id, f(p)]));
+  return { join: JOIN, pin: PIN, packs: per(p => p.questions), names: per(p => p.name), games: per(p => Object.fromEntries(Object.entries(p.games).map(([k, g]) => [k, g.title]))), tracks: CONTROLE ? await zoekTracks(nu) : tracks };
+}
 
 // ---- avatars: ingebouwde koppen plus alles wat in /avatars staat
 const PHOTO = /\.(png|jpe?g|webp|gif)$/i;
@@ -67,7 +74,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/foto') return ontvangFoto(req, res, head).catch(e => { console.warn('Foto ontvangen mislukt:', e.message); if (!res.headersSent) fail(500); });
   if (req.method !== 'GET' && req.method !== 'HEAD') return fail(405);
   if (p === '/healthz') { res.writeHead(200, head); return res.end('ok'); }
-  if (DEMO && p === '/demo/config.json') { res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify({ join: JOIN, pin: PIN, packs: Object.fromEntries(packs.map(p => [p.id, p.questions])), names: Object.fromEntries(packs.map(p => [p.id, p.name])), games: Object.fromEntries(packs.map(p => [p.id, Object.fromEntries(Object.entries(p.games).map(([k, g]) => [k, g.title]))])), tracks })); }
+  if (DEMO && p === '/demo/config.json') {
+    let config; try { config = await demoConfig(); } catch (e) { console.warn('Pakketten laden mislukt:', e.message); return fail(500); }
+    res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(config));
+  }
   let file, cache = 'no-cache';
   if (PAGES[p]) file = path.join(ROOT, PAGES[p]);
   else for (const [pre, dir, ok] of MOUNTS) {
@@ -249,8 +259,8 @@ setInterval(() => { for (const ws of wss.clients) ws.budget = 40; }, 2000).unref
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 15000).unref();
 
 await ruimOp().catch(() => {});
-server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(DEMO && process.env.CONTROLE ? `
-  Quiz nakijken: open http://localhost:${PORT}/controle${packs.some(p => p.id === process.env.CONTROLE) ? '#' + process.env.CONTROLE : ''}
+server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(CONTROLE ? `
+  Quiz nakijken: open http://localhost:${PORT}/controle${packs.some(p => p.id === CONTROLE) ? '#' + CONTROLE : ''}
 ` : DEMO ? `
   Demo klaar: open http://localhost:${PORT}/demo en druk op Speel
 ` : `

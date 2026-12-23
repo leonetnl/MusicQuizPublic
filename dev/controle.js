@@ -24,6 +24,9 @@ const lees = () => { try { return JSON.parse(localStorage.getItem(sleutel())) ??
 const oordeel = q => { const o = lees()[q.id]; return o?.van === JSON.stringify(q) ? o : null; };
 const bewaar = (q, o) => { const l = lees(); l[q.id] = { ...oordeel(q), ...o, van: JSON.stringify(q) }; localStorage.setItem(sleutel(), JSON.stringify(l)); };
 const vragen = () => cfg.packs[pak];
+// een id is vaak het antwoord: pas noemen als de onthulling open is geweest of er een oordeel is
+const gezien = new Set(), bekend = q => gezien.has(q) || oordeel(q)?.ok !== undefined;
+const noem = (q, n) => 'Vraag ' + (n + 1) + (bekend(q) ? ' · ' + q.id : '');
 const FILTER = { alles: () => true, open: q => !oordeel(q)?.ok && oordeel(q)?.ok !== false, clips: q => ['clip', 'zingdoor'].includes(q.game), fout: q => oordeel(q)?.ok === false };
 const zichtbaar = () => vragen().map((q, n) => [q, n]).filter(([q]) => FILTER[$('#filter').value](q));
 
@@ -53,14 +56,14 @@ async function speel(m, wat) {
 const doe = {
   vraag: () => { fase = 'media'; teken(); speel(vragen()[i].media ?? {}, 'De vraag'); },
   eind: () => { fase = 'media'; teken(); const m = vragen()[i].media; speel({ ...m, start: Math.max(0, m.end - 4) }, 'Het eind van de vraag'); },
-  onthul: () => { open = true; fase = 'reveal'; teken(); speel(vragen()[i].reveal ?? {}, 'De onthulling'); },
+  onthul: () => { open = true; gezien.add(vragen()[i]); fase = 'reveal'; teken(); speel(vragen()[i].reveal ?? {}, 'De onthulling'); },
   reserve: () => speel({ track: vragen()[i].reveal?.track }, 'De reserve'),
   ga: d => { const l = zichtbaar(), n = d > 0 ? l.find(([, x]) => x > i) : l.findLast(([, x]) => x < i); if (n) kies(n[1]); },
   oordeel: ok => { const q = vragen()[i]; bewaar(q, { ok: oordeel(q)?.ok === ok ? undefined : ok }); teken(); if (!ok) $('#notitie').focus(); },
 };
 
 // ---- beeld
-function kies(n) { stil(); i = n; open = false; fase = 'media'; history.replaceState(null, '', '#' + pak + '/' + (vragen()[i]?.id ?? '')); teken(); $('#lijst [aria-current=true]')?.scrollIntoView({ block: 'nearest' }); }
+function kies(n) { stil(); i = n; open = false; fase = 'media'; history.replaceState(null, '', '#' + pak + '/' + (n + 1)); teken(); $('#lijst [aria-current=true]')?.scrollIntoView({ block: 'nearest' }); }
 const knop = (tekst, toets, onclick, opt = {}) => h('button' + (opt.klas ? '.' + opt.klas : ''), { onclick, disabled: !!opt.uit, 'aria-pressed': opt.aan === undefined ? null : String(opt.aan) }, tekst, toets && h('kbd', toets));
 function bronnen(q) {
   const yt = [q.media, q.reveal].flatMap(m => m ? [m.yt, m.song] : []).filter(Boolean);
@@ -68,7 +71,7 @@ function bronnen(q) {
 }
 function teken() {
   const q = vragen()[i], m = q.media ?? {}, o = oordeel(q), namen = t => cfg.tracks[t]?.name ?? 'geen fragment';
-  $('#lijst').replaceChildren(...zichtbaar().map(([x, n]) => { const s = oordeel(x)?.ok; return h('button', { onclick: () => kies(n), 'aria-current': String(n === i) }, h('span', { 'aria-label': s ? 'goed' : s === false ? 'niet goed' : 'nog niet nagekeken' }, s ? '✓' : s === false ? '✗' : '·'), h('span', n + 1 + '. ' + x.id, h('small', cfg.games[pak][x.game]))); }));
+  $('#lijst').replaceChildren(...zichtbaar().map(([x, n]) => { const s = oordeel(x)?.ok; return h('button', { onclick: () => kies(n), 'aria-current': String(n === i) }, h('span', { 'aria-label': s ? 'goed' : s === false ? 'niet goed' : 'nog niet nagekeken' }, s ? '✓' : s === false ? '✗' : '·'), h('span', noem(x, n), h('small', cfg.games[pak][x.game]))); }));
   const af = vragen().filter(x => oordeel(x)?.ok !== undefined), mis = af.filter(x => oordeel(x).ok === false);
   $('#stand').textContent = af.length + ' van ' + vragen().length + ' nagekeken, ' + mis.length + ' niet goed';
   // het grote vak toont wat er nu te zien is: de clip, de hoes, de kaarten, of niets
@@ -91,7 +94,7 @@ function teken() {
     h('label', 'Wat klopt er niet?', h('textarea', { id: 'notitie', rows: 2, value: o?.tekst ?? '', oninput: e => bewaar(q, { tekst: e.target.value }) })));
 }
 function verslag() {
-  const regel = q => { const o = oordeel(q); return '- ' + q.id + (o?.tekst?.trim() ? ': ' + o.tekst.trim() : ''); }, deel = (kop, f) => { const l = vragen().filter(f); return l.length ? [kop + ' (' + l.length + ')', ...l.map(regel), ''] : []; };
+  const regel = q => { const o = oordeel(q); return '- ' + noem(q, vragen().indexOf(q)) + (o?.tekst?.trim() ? ': ' + o.tekst.trim() : ''); }, deel = (kop, f) => { const l = vragen().filter(f); return l.length ? [kop + ' (' + l.length + ')', ...l.map(regel), ''] : []; };
   return ['Nagekeken: ' + cfg.names[pak] + ' (' + pak + ')', '', ...deel('Niet goed', q => oordeel(q)?.ok === false), ...deel('Goed, met opmerking', q => oordeel(q)?.ok && oordeel(q).tekst?.trim()), ...deel('Nog niet nagekeken', FILTER.open), 'Goed: ' + vragen().filter(q => oordeel(q)?.ok).length + ' van ' + vragen().length].join('\n');
 }
 
@@ -106,4 +109,4 @@ addEventListener('keydown', e => {
 });
 const [p, v] = decodeURIComponent(location.hash.slice(1)).split('/');
 pak = ids.includes(p) ? p : ids[0]; $('#pakket').value = pak;
-kies(Math.max(0, vragen().findIndex(q => q.id === v)));
+kies(vragen()[v - 1] ? v - 1 : 0);

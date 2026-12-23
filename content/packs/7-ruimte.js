@@ -230,7 +230,7 @@ export const questions = [
   {
     id: '7-armstrong', round: 'kaarten', game: 'wie', type: 'memory', seconds: 72, jaarNa: 1967, lead: 0,
     prompt: 'Vier kaarten, één muzikant. Wie zoeken we?',
-    accept: { artist: ['Louis Armstrong', 'Armstrong', 'Satchmo'] },
+    accept: { artist: ['Louis Armstrong', 'Armstrong'] },
     cards: [{ icon: 'bord', text: 'New Orleans' }, { icon: 'ster', text: 'Bijnaam: Satchmo' }, { icon: 'microfoon', text: 'Trompet en een rauwe stem' }, { icon: 'maan', text: 'Naamgenoot liep op de maan' }],
     media: { bed: true },
     reveal: { yt: 'rBrd_3VMC3c', start: 30, end: 60, track: 1440787254 },
