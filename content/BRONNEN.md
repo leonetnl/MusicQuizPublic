@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december): antwoord, jaartallen en achtergrondverhaal. De veertien liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5 t/m 8 op 23 december): antwoord, jaartallen en achtergrondverhaal. De zestien liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -298,3 +298,44 @@ Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRa
 - `7-hadfield`: https://en.wikipedia.org/wiki/Chris_Hadfield
 - `7-voyager`: https://en.wikipedia.org/wiki/Here_Comes_the_Sun , https://en.wikipedia.org/wiki/Voyager_Golden_Record
 - `7-parsons`: https://en.wikipedia.org/wiki/Alan_Parsons
+
+## 8-top250
+
+Alle nummers en noteringen komen uit de Top 2000 van 2026, plaats 1 t/m 250: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+
+- `8-cydonia`: https://en.wikipedia.org/wiki/Knights_of_Cydonia
+- `8-everlong`: https://en.wikipedia.org/wiki/Everlong
+- `8-signofthetimes`: https://en.wikipedia.org/wiki/Sign_of_the_Times_(Harry_Styles_song)
+- `8-journey`: https://en.wikipedia.org/wiki/Don't_Stop_Believin'
+- `8-bloed`: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+- `8-whisper`: https://en.wikipedia.org/wiki/Careless_Whisper
+- `8-jolene`: https://en.wikipedia.org/wiki/Jolene_(song)
+- `8-billiejean`: https://en.wikipedia.org/wiki/Billie_Jean
+- `8-duhast`: https://en.wikipedia.org/wiki/Du_hast
+- `8-summer69`: https://en.wikipedia.org/wiki/Summer_of_'69
+- `8-insomnia`: https://en.wikipedia.org/wiki/Insomnia_(Faithless_song)
+- `8-kyteman`: https://nl.wikipedia.org/wiki/Kyteman
+- `8-maasweg`: https://nl.wikipedia.org/wiki/Oude_Maasweg
+- `8-phantom`: https://nl.wikipedia.org/wiki/Floor_Jansen
+- `8-vandikhout`: https://nl.wikipedia.org/wiki/Van_Dik_Hout
+- `8-kayak`: https://nl.wikipedia.org/wiki/Ruthless_Queen , https://nl.wikipedia.org/wiki/Edward_Reekers
+- `8-terugindetijd`: https://nl.wikipedia.org/wiki/Terug_in_de_tijd_(Yves_Berendse)
+- `8-j1973`: https://en.wikipedia.org/wiki/Desperado_(Eagles_song) , https://en.wikipedia.org/wiki/Dream_On_(Aerosmith_song) , https://en.wikipedia.org/wiki/Angie_(song)
+- `8-j1980`: https://en.wikipedia.org/wiki/A_Forest , https://nl.wikipedia.org/wiki/Foto_van_vroeger , https://en.wikipedia.org/wiki/The_Winner_Takes_It_All
+- `8-j1997`: https://nl.wikipedia.org/wiki/Lopen_tot_de_zon_komt , https://en.wikipedia.org/wiki/Engel_(song) , https://en.wikipedia.org/wiki/Karma_Police
+- `8-j2020`: https://en.wikipedia.org/wiki/Door_de_wind , https://en.wikipedia.org/wiki/Moral_Panic_(Nothing_but_Thieves_album) , https://nl.wikipedia.org/wiki/Soldier_On
+- `8-v1`: https://en.wikipedia.org/wiki/Hey_Jude , https://en.wikipedia.org/wiki/Heroes_(David_Bowie_song) , https://en.wikipedia.org/wiki/Forever_Young_(Alphaville_song) , https://en.wikipedia.org/wiki/Streets_of_Philadelphia
+- `8-v2`: https://en.wikipedia.org/wiki/Numb_(Linkin_Park_song) , https://en.wikipedia.org/wiki/Video_Games_(Lana_Del_Rey_song) , https://en.wikipedia.org/wiki/Shallow_(Lady_Gaga_and_Bradley_Cooper_song) , https://en.wikipedia.org/wiki/Where_Is_My_Husband!
+- `8-wish`: https://en.wikipedia.org/wiki/Wish_You_Were_Here_(Pink_Floyd_album)
+- `8-californication`: https://en.wikipedia.org/wiki/Californication_(album) , https://exclaim.ca/music/article/geo-detective-claims-to-have-found-the-pool-from-rhcp-s-californication
+- `8-marley`: https://en.wikipedia.org/wiki/Bob_Marley , https://en.wikipedia.org/wiki/Three_Little_Birds
+- `8-sting`: https://en.wikipedia.org/wiki/Sting_(musician) , https://en.wikipedia.org/wiki/Fragile_(Sting_song)
+- `8-springsteen`: https://en.wikipedia.org/wiki/Bruce_Springsteen , https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+- `8-wickedgame`: https://en.wikipedia.org/wiki/Wicked_Game
+- `8-highlander`: https://en.wikipedia.org/wiki/Who_Wants_to_Live_Forever
+- `8-biglittlelies`: https://en.wikipedia.org/wiki/Cold_Little_Heart
+- `8-freebird`: https://en.wikipedia.org/wiki/Free_Bird
+- `8-hoogste`: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213 , https://en.wikipedia.org/wiki/Sultans_of_Swing
+- `8-meeste`: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+- `8-fleetwood`: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+- `8-nummer2`: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213 , https://en.wikipedia.org/wiki/Piano_Man_(song)
