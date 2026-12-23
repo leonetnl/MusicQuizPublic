@@ -457,10 +457,19 @@ function onState(s) {
 // ---- start
 const KEY = 'plaat-quizmaster';
 $('#pin').value = localStorage.getItem(KEY) ?? '';
+// YouTube weigert veel clips (fout 150) op een pagina met een ip-adres als adres; met een naam mag het wel. sslip.io is een gratis dienst die zo'n naam terugvertaalt naar het ip-adres.
+const NAAM = '.sslip.io', ip = location.protocol === 'http:' && /^\d+(\.\d+){3}$/.test(location.hostname) && location.hostname;
+if (ip) {
+  const url = new URL(location.href); url.hostname = ip.startsWith('127.') ? 'localhost' : ip.replaceAll('.', '-') + NAAM;
+  const a = document.createElement('a'); a.href = url.href; a.textContent = url.host + url.pathname;
+  $('#gate-adres').append('Op dit adres speelt YouTube veel clips niet af. Open de tv via ', a, ip.startsWith('127.') ? '.' : `. Lukt dat niet? Open dan localhost:${location.port || 80}/tv op de computer waar het spel draait.`); $('#gate-adres').hidden = false;
+}
+/** Adres voor de telefoons: die hebben de naam niet nodig, het ip-adres werkt daar altijd. */
+const adres = () => location.hostname.endsWith(NAAM) ? location.origin.replace(location.hostname, location.hostname.slice(0, -NAAM.length).replaceAll('-', '.')) : location.origin;
 let started = false, modus = ''; // alleen bij een bewuste keuze, na het aanmelden één keer doorgeven; 'Zet de tv aan' laat het zoals het is
 $('#gate').onsubmit = e => {
   e.preventDefault(); ctx.resume(); modus = e.submitter?.value || ''; const pin = $('#pin').value.trim();
-  const hello = () => ({ t: 'hello', role: 'tv', pin, origin: location.origin });
+  const hello = () => ({ t: 'hello', role: 'tv', pin, origin: adres() });
   if (started) { net.send(hello()); return; } started = true; tube.boot(); document.fonts.forEach(f => f.load().catch(() => {})); // alle letters vast binnen, anders verspringt de tekst als het decennium omslaat
   net = connect({ hello, onStatus: ok => { $('#offline').hidden = ok || !S; }, onMessage: m => {
     if (m.t === 'denied') { $('#gate').hidden = false; $('#gate-msg').textContent = m.why === 'wacht' ? 'Te veel pogingen. Wacht tien minuten.' : 'Dat wachtwoord klopt niet.'; $('#gate').onsubmit = x => { x.preventDefault(); localStorage.setItem(KEY, $('#pin').value.trim()); location.reload(); }; }

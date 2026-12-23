@@ -50,7 +50,7 @@ Sla je stap 3 over, dan is het spelerswachtwoord `kerstplaat` en krijg je bij el
    npm start
    ```
    In de terminal verschijnen de adressen en wachtwoorden. Vraagt je computer of Node verbindingen mag ontvangen? Kies **Sta toe**, anders komen de telefoons er niet in.
-2. **Tv**: log in Chrome in op youtube.com als je Premium hebt. Open daarna `http://localhost:2000/tv`, vul het quizmaster-wachtwoord in en druk op **F** voor volledig scherm.
+2. **Tv**: log in Chrome in op youtube.com als je Premium hebt. Open daarna `http://localhost:2000/tv`, vul het quizmaster-wachtwoord in en druk op **F** voor volledig scherm. Hangt er een andere computer aan de tv dan die waar het spel op draait? Open daar dan niet het ip-adres, maar het adres met een naam: `http://192-168-1-20.sslip.io:2000/tv` als het ip-adres `192.168.1.20` is. Op een ip-adres weigert YouTube veel clips.
 3. **Quizmaster**: open op je telefoon het quizmaster-adres uit de terminal, bijvoorbeeld `http://192.168.1.20:2000/host`, en vul hetzelfde wachtwoord in.
 4. **Spelers**: scan de QR-code op de tv, vul je naam in en kies een kop of foto.
 5. Kies op de afstandsbediening een quiz en tik op **Start de show**.
@@ -111,6 +111,7 @@ Wil je de foto's vooraf klaarzetten? Zet ze in `avatars/`; de bestandsnaam wordt
 | Telefoon kan de pagina niet openen | Zit hij op dezelfde wifi? Sta Node toe in de firewall. Zet een vpn uit. |
 | De QR-code wijst naar het verkeerde adres | De terminal toont alle adressen van je computer. Zet het goede in `.env`, bijvoorbeeld `PUBLIC_URL=http://192.168.1.20:2000`, en start opnieuw. |
 | `EADDRINUSE` bij het starten | Het spel draait al in een ander venster, of zet `PORT=2010` in `.env`. |
+| Wel geluid, maar geen clips (`fout 150` in de console) | De tv-pagina staat open op een ip-adres, zoals `192.168.1.20`. Open hem via de link die op het beginscherm van de tv staat, of via `localhost` op de computer waar het spel draait. De link gebruikt [sslip.io](https://sslip.io), een gratis dienst die een naam vertaalt naar je ip-adres; het spel zelf blijft op je eigen netwerk. Sommige routers blokkeren zulke namen. |
 | Clip speelt niet | Het spel schakelt over op een geluidsfragment. Je kunt ook **Speel de clip opnieuw af** proberen, onder **Meer**. |
 | Te vaak een fout wachtwoord | Wacht tien minuten, of start het spel opnieuw. |
 | Spel afgesloten of vastgelopen | Start opnieuw met `npm start`. Spelers en punten zijn bewaard; de lopende vraag begint opnieuw. |
