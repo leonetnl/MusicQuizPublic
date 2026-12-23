@@ -96,6 +96,8 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 .zuil{box-shadow:0 200px 0 #fff;position:absolute;bottom:calc(-1*var(--my,0px));width:430px;clip-path:none;background:#fff;color:var(--ink);text-align:center;font:900 150px/1 var(--kop);padding-top:130px}
 .zuil .plaat{position:absolute;left:50%;margin-left:-150px;top:-230px;width:300px}.zuil .nm{font-size:50px;}.zuil .pt{font:600 36px/1.4 'Instrument Sans';letter-spacing:0}
 /* overlays */
+#stage.zacht>*{transition:opacity .3s}#stage.kaal>:not(#over,#confetti){opacity:0!important} /* bij de stand zie je alleen de achtergrond van het decennium */
+.dicht.open::before{display:none}
 .dicht{position:absolute;inset:0;isolation:isolate}
 .dicht::before{content:'';position:absolute;z-index:-1;inset:calc(-1*var(--my,0px)) calc(-1*var(--mx,0px));background:radial-gradient(120% 130% at 100% 100%,var(--bg2,transparent) 0,transparent 62%),var(--bg)}
 .buzz .plaat{position:absolute;left:150px;top:110px;width:860px}.buzz h2{position:absolute;left:1070px;top:360px;font-size:150px;width:800px;overflow-wrap:anywhere}.buzz p{position:absolute;left:1076px;top:690px;font-size:50px;font-weight:600}

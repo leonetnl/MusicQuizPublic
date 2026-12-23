@@ -5,14 +5,18 @@ const NR = { 50: 6, nu: 0, 60: 1, 70: 2, 80: 3, 90: 4, '00': 5, 10: 7, 20: 8 };
 const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
 const cv = document.querySelector('#bg'), gl = cv.getContext('webgl', { antialias: false, alpha: false });
 const cur = { m: MESH.rood.flatMap(rgb), x: .78, y: .55, g: .5, e0: 0, e1: 0, k: 1 };
-let now = 'nu';
+let now = 'nu', eigen = 'nu', geleend = null;
+const wereld = era => { if (era === now) return; now = era; cur.e0 = cur.e1; cur.e1 = NR[era]; gsap.fromTo(cur, { k: 0 }, { k: 1, duration: 1.1, ease: 'power2.inOut' }); };
+export const DECENNIA = ['50', '60', '70', '80', '90', '00', '10', '20'];
+/** Zet tijdelijk een andere wereld neer, voor een scherm dat over de vraag heen komt; zonder era komt die van de vraag terug. */
+export const leen = (era = null) => { geleend = era; wereld(era ?? eigen); };
 /** era: 'nu' | '50' .. '20'; kleur: palet van de ronde; gloed: 0 (donker) tot 1 (vol kleur), alleen voor 'nu'. */
 export function theme(era = 'nu', kleur, gloed) {
   if (!(era in NR)) era = 'nu';
   document.body.className = document.body.className.replace(/era-\w+/, 'era-' + era);
   if (kleur) { const to = (MESH[kleur] ?? MESH.rood).flatMap(rgb); gsap.to(cur.m, { ...to, duration: .6, overwrite: true }); }
   if (gloed !== undefined) gsap.to(cur, { g: gloed, duration: .7 });
-  if (era !== now) { now = era; cur.e0 = cur.e1; cur.e1 = NR[era]; gsap.fromTo(cur, { k: 0 }, { k: 1, duration: 1.1, ease: 'power2.inOut' }); }
+  eigen = era; if (!geleend) wereld(era);
 }
 export const centre = (x, y) => gsap.to(cur, { x, y, duration: 1.2, ease: 'power3.inOut' });
 if (gl) {

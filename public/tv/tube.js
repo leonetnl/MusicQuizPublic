@@ -68,4 +68,6 @@ export function stop() {
 export const hold = on => { held = on; if (!running) return; try { on ? player.pauseVideo() : player.playVideo(); } catch {} };
 /** Schuiven, nooit schalen of draaien: bij elke stap van een zoom laat Chrome de hele pagina wachten tot YouTube zijn venster opnieuw heeft getekend (gemeten: tot 0,6 s haperen). */
 export const show = on => gsap.to(box, on ? { autoAlpha: 1, y: 0, duration: .6, ease: 'back.out(1.6)' } : { autoAlpha: 0, y: 70, duration: .3, ease: 'power2.in' });
+/** Loopt er nu een clip? */
+export const speelt = () => running && !held;
 export const debug = () => ({ muted: player.isMuted(), volume: player.getVolume(), t: player.getCurrentTime(), state: player.getPlayerState() });

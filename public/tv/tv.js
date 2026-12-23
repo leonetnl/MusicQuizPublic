@@ -2,7 +2,7 @@ import { h, svg, $, $$, LETTERS, HUE } from '/shared/dom.js';
 import { plaat, lp } from '/shared/avatars.js';
 import { connect } from '/shared/net.js';
 import { ctx, sfx, loop, Deck, load, level } from '/shared/sfx.js';
-import { theme, centre } from './bg.js';
+import { theme, centre, leen, DECENNIA } from './bg.js';
 import * as tube from './tube.js';
 import { icon } from './icons.js';
 import { Jukebox } from './jukebox.js';
@@ -90,7 +90,7 @@ const deckAt = (x, y, k, now) => gsap.to(E.deck, { x, y, scale: k, autoAlpha: 1,
 const deckOff = () => gsap.to(E.deck, { autoAlpha: 0, scale: .2, duration: .35, ease: 'power2.in', overwrite: true });
 function runClock(left, total) {
   clock?.kill(); let last = 99; const o = { t: left };
-  gsap.to(D.arm, { rotation: ARM.binnen - (ARM.binnen - ARM.buiten) * left / total, duration: .35, ease: 'power2.out' });
+  armNaar(ARM.binnen - (ARM.binnen - ARM.buiten) * left / total, .35, 'power2.out');
   clock = gsap.to(o, { t: 0, duration: left / 1000, ease: 'none', onUpdate() {
     if (clock?.time() > .36) gsap.set(D.arm, { rotation: ARM.binnen - (ARM.binnen - ARM.buiten) * o.t / total });
     const n = Math.ceil(o.t / 1000);
@@ -98,7 +98,10 @@ function runClock(left, total) {
   } });
 }
 const stopClock = () => { clock?.kill(); clock = null; };
-const restArm = () => gsap.to(D.arm, { rotation: ARM.rust, duration: .6, ease: 'power2.inOut' });
+const armNaar = (rotation, duration = .6, ease = 'power2.inOut') => gsap.to(D.arm, { rotation, duration, ease, overwrite: true });
+const restArm = () => armNaar(ARM.rust);
+/** Hoor je nu muziek? Een nummer, een clip of het deuntje van de show. */
+const klinkt = () => !!(audio.src && !audio.held && !audio.still) || !!(juke.on && !juke.held && juke.p?.getPlayerState?.() === 1) || tube.speelt() || !!bed;
 
 $('#curtain').append(lp('aan'));
 
@@ -191,7 +194,7 @@ const scenes = {
   },
   question: questionScene,
   scores(root) {
-    theme(S.era, S.round.palette, .42); centre(.95, 1); sfx.score(); root.append(standView(S, before ?? {})); before = scoresOf(S); // telt op vanaf de vorige stand
+    theme(lootTijd(), S.round.palette, .42); centre(.95, 1); sfx.score(); root.append(standView(S, before ?? {})); before = scoresOf(S); // telt op vanaf de vorige stand
     let left = false; songBelow(S.reveal, () => left);
     return { leave() { left = true; audio.stop(); tube.stop(); juke.stop(); } };
   },
@@ -210,6 +213,9 @@ const scenes = {
 };
 const scoresOf = s => Object.fromEntries(s.players.map(p => [p.id, p.score]));
 
+/** De stand staat telkens in een willekeurig decennium, nooit twee keer achter elkaar hetzelfde. */
+let standTijd = '';
+const lootTijd = () => standTijd = gsap.utils.random(DECENNIA.filter(d => d !== standTijd));
 function standView(s, old = {}) {
   const list = sorted(s), two = list.length > 7, H = 104, max = Math.max(1, ...list.map(p => p.score));
   const pos = i => two ? { x: i < Math.ceil(list.length / 2) ? 0 : 890, y: (i % Math.ceil(list.length / 2)) * Math.min(H, 780 / Math.ceil(list.length / 2)) } : { x: 0, y: i * H }, na = Math.min(.06, .5 / list.length); // iedereen is binnen voordat het wisselen begint
@@ -312,7 +318,7 @@ function questionScene(root) {
     gsap.to(oud, { x: 760, duration: .4, stagger: .05, ease: 'power3.in', onComplete: () => { if (gone) return; right.replaceChildren(b); b.style.visibility = ''; gsap.from(b, { x: 760, duration: .7, ease: 'back.out(1.1)' }); sfx.flip(); } });
   }
   function reveal() {
-    hush(); stopClock(); restArm(); D.num.textContent = '';
+    hush(); stopClock(); restArm(); naald = false; D.num.textContent = '';
     const res = S.results ?? {}, good = Object.values(res).some(r => r.ok); setTimeout(() => good ? sfx.good() : sfx.wrong(), 250);
     pops(res); if (good) confetti(120);
     $('.tip', right)?.remove(); $$('.klinkt', opts).forEach(e => e.classList.remove('klinkt'));
@@ -355,6 +361,15 @@ function questionScene(root) {
   }
 
   const toeren = media.reverse ? -1.2 : media.rate ? .45 : 1;
+  // Zolang er muziek klinkt, ligt de naald op de plaat en draait die. Tijdens het antwoorden is de arm de klok; na de onthulling schuift hij langzaam naar binnen.
+  let naald = false, stilSinds = 0;
+  const volg = setInterval(() => {
+    if (gone || S.screen || clock || !['cue', 'reveal', 'weetje'].includes(phase)) { if (!onthuld()) naald = false; return; }
+    if (klinkt()) {
+      stilSinds = 0; if (naald) return; naald = true;
+      spin(onthuld() ? 1 : toeren); armNaar(ARM.buiten).then(() => { if (naald && !gone && onthuld()) armNaar(ARM.binnen, 60, 'none'); });
+    } else if (naald && (stilSinds ||= performance.now()) < performance.now() - 1000) { naald = false; restArm(); spin(.25); } // even laden telt niet als stilte
+  }, 150);
   let klaar = false; // clip staat klaar; tijdens een pauze hoort de server dat niet, dus daarna nog eens zeggen
   const meld = () => { if (klaar && !S.screen && S.phase === 'cue') net.send({ t: 'media', qi: S.qi }); };
   const update = () => {
@@ -363,7 +378,7 @@ function questionScene(root) {
     if (S.mediaRun !== run) { run = S.mediaRun; const m = onthuld() ? S.reveal : media; audio.stop(); start(m); }
     if (changed) {
       if (ph === 'cue') start(media).then(() => { if (gone) return; klaar = true; meld(); });
-      if (ph === 'lead') { spin(1); gsap.to(D.arm, { rotation: ARM.buiten, duration: .6 }); }
+      if (ph === 'lead') { spin(1); armNaar(ARM.buiten); }
       if (ph === 'open') {
         if (!prev) start(media); // tv halverwege herladen
         if (prev === 'buzzed') audio.resume(); else if (!media.yt && prev) sfx.needle();
@@ -382,8 +397,8 @@ function questionScene(root) {
     if (kaarten) flipCards();
     if (ph === 'reveal') picks();
   };
-  return { update, freeze(on) { if (on) { stopClock(); spin(0); coverTl?.pause(); } else { if (!['locked', 'buzzed'].includes(phase)) spin(toeren); if (phase === 'open') coverTl?.resume(); } },
-    leave() { gone = true; if (S.phase !== 'scores') hush(); stopClock(); coverTl?.kill(); tube.show(false); deckOff(); } };
+  return { update, freeze(on) { if (on) { stopClock(); spin(0); coverTl?.pause(); } else { if (!['locked', 'buzzed'].includes(phase)) spin(onthuld() ? 1 : toeren); if (phase === 'open') coverTl?.resume(); } },
+    leave() { gone = true; clearInterval(volg); if (S.phase !== 'scores') hush(); stopClock(); coverTl?.kill(); tube.show(false); deckOff(); } };
 }
 
 // ---- lagen over alles heen
@@ -400,7 +415,9 @@ function over(s) {
   if (stil !== !!over.stil) { over.stil = stil; juke2.hold(stil); audio2.hold(stil); gsap.globalTimeline.paused(stil); stil ? ctx.suspend() : ctx.resume(); }
   if (stil) return;
   const key = s.screen ?? (s.phase === 'buzzed' ? 'buzz' + s.buzzed : ''); if (key === overKey) return;
-  const wasScreen = ['pauze', 'stand', 'code'].includes(overKey); overKey = key;
+  const wasScreen = ['pauze', 'stand', 'code'].includes(overKey), wasStand = overKey === 'stand'; overKey = key;
+  if (key === 'stand') $('#stage').classList.add('kaal', 'zacht');
+  else if (wasStand) { leen(); gsap.delayedCall(.4, () => { if (overKey !== 'stand') $('#stage').classList.remove('kaal'); }); gsap.delayedCall(1, () => { if (overKey !== 'stand') $('#stage').classList.remove('zacht'); }); }
   if (wasScreen && !s.screen) { juke2.stop(); audio2.stop(); scene?.freeze?.(false); setBed(bedBefore); bedBefore = null; }
   if (!wasScreen && s.screen) bedBefore = bed?.kind ?? bedBefore;
   const old = E.over.firstChild; if (old) gsap.to(old, { clipPath: 'circle(0% at 50% 50%)', duration: .5, ease: 'power3.in', onComplete: () => old.remove() });
@@ -410,7 +427,7 @@ function over(s) {
   if (s.screen === 'pauze') {
     box.className = 'dicht era-nu pauze pal-roze'; const h2 = h('h2.big', h('span', 'Plas-'), h('span', 'pauze')), rec = h('div.plaat.aan', h('div.draai', h('div.groef'), h('div.label', svg('<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><path d="M58 40h54v52H58z" fill="#c81a78" stroke="#0b0a0d" stroke-width="7"/><path d="M46 98h108q0 38-36 46v24H74v-28q-28-12-28-42z" fill="#fff" stroke="#0b0a0d" stroke-width="7" stroke-linejoin="round"/><path d="M40 94h120" stroke="#0b0a0d" stroke-width="12" stroke-linecap="round"/></svg>'))), h('div.glans'));
     rec.classList.remove('aan'); box.append(h2, h('p', s.auto ? (s.pausedBy ? s.pausedBy + ' drukte op pauze. ' : '') + 'Tik op je telefoon op Speel verder.' : 'De plaat staat even stil. De klok ook.'), rec); gsap.to($('.draai', rec), { rotation: 14, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true, startAt: { rotation: -14 } }); gsap.from(h2.children, { x: -1400, stagger: .1, duration: .8, ease: 'power4.out' });
-  } else if (s.screen === 'stand') { box.className = 'dicht vol era-' + (s.era ?? 'nu'); box.append(standView(s, scoresOf(s)), s.auto ? h('p.verder', 'Tik op je telefoon op Speel verder.') : ''); sfx.score(); }
+  } else if (s.screen === 'stand') { const tijd = lootTijd(); leen(tijd); box.className = 'dicht vol open era-' + tijd; box.append(standView(s, scoresOf(s)), s.auto ? h('p.verder', 'Tik op je telefoon op Speel verder.') : ''); sfx.score(); }
   else if (s.screen === 'code') {
     box.className = 'dicht era-nu code pal-blauw'; box.append(h('h2.big', 'Doe je nog mee?'), h('p', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))));
   } else {
