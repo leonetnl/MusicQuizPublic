@@ -21,8 +21,24 @@ export function matches(input, accepted) {
   if (!a) return false;
   return accepted.some(x => {
     const b = norm(x).replace(/ /g, '');
-    return a === b || distance(a, b) <= Math.floor(b.length * 0.2);
+    // 20% van de lengte, en bij vier letters (ABBA, Toto) ook één; jaartallen als titel krijgen die extra ruimte niet
+    const ruimte = b.length === 4 && !/\d/.test(b) ? 1 : Math.floor(b.length * 0.2);
+    return a === b || distance(a, b) <= ruimte;
   });
+}
+
+/** Artiest en titel nakijken. Omgewisselde velden, of alles in één veld, is ook goed; één antwoord telt nooit voor allebei. */
+export function matchBoth(value, accept) {
+  const kijk = (a, t) => ({ artist: matches(a, accept.artist), title: matches(t, accept.title) }), som = r => r.artist + r.title;
+  const pogingen = [kijk(value.artist, value.title), kijk(value.title, value.artist)];
+  for (const veld of [value.artist, value.title]) {
+    const w = norm(veld).split(' ');
+    for (let i = 1; i < w.length; i++) {
+      const voor = w.slice(0, i).join(' '), na = w.slice(i).join(' ');
+      pogingen.push(...[kijk(voor, na), kijk(na, voor)].filter(r => som(r) === 2)); // een los stuk van een antwoord telt niet
+    }
+  }
+  return pogingen.reduce((best, r) => som(r) > som(best) ? r : best);
 }
 
 export const yearPoints = off => off === 0 ? 5 : off === 1 ? 3 : off <= 3 ? 2 : off <= 5 ? 1 : 0;
@@ -50,7 +66,7 @@ export function score(q, answers, stakes = {}, verdicts = {}) {
       ok = value === q.answer;
       points = ok ? Math.max(1, 5 - Math.floor(at / (q.seconds * 1000 / 5))) : 0;
     } else if (q.type === 'typed') {
-      const artist = matches(value.artist, q.accept.artist), title = matches(value.title, q.accept.title);
+      const { artist, title } = matchBoth(value, q.accept);
       points = (artist ? 2 : 0) + (title ? 2 : 0); ok = points > 0;
       if (ok && points < 4) note = artist ? 'Artiest goed, titel niet' : 'Titel goed, artiest niet';
     } else if (q.type === 'memory') {

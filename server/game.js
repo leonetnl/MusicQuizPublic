@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { score, clean, matches, cardsOpen, cardStep } from './scoring.js';
+import { score, clean, matchBoth, cardsOpen, cardStep } from './scoring.js';
 
 /** Jaartal naar vormgeving. Alles zonder jaar krijgt het eigen gezicht van de show. */
 export const era = y => !y || y >= 2030 ? 'nu' : y < 1960 ? '50' : y < 1970 ? '60' : String(Math.floor(y / 10) % 10) + '0';
@@ -251,7 +251,8 @@ export class Game {
   answer(id, value) {
     if (this.auto && this.phase === 'buzzed' && !this.screen && this.buzzed === id) { // zonder quizmaster typt wie drukte het antwoord
       const v = clean({ type: 'typed' }, value); if (!v) return false;
-      this.judge(matches(v.artist, this.q.accept.artist) && matches(v.title, this.q.accept.title), [v.artist, v.title].map(s => s.trim()).filter(Boolean).join(', '));
+      const goed = matchBoth(v, this.q.accept);
+      this.judge(goed.artist && goed.title, [v.artist, v.title].map(s => s.trim()).filter(Boolean).join(', '));
       return true;
     }
     if (this.phase !== 'open' || this.screen || !this.players.has(id) || this.answers[id]) return false;

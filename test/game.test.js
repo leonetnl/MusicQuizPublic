@@ -17,6 +17,30 @@ test('typefouten en lidwoorden zijn geen probleem, een ander antwoord wel', () =
   assert.ok(!matches('', ['Anouk']));
 });
 
+test('korte namen mogen één typefout hebben, jaartallen niet', () => {
+  assert.ok(matches('aba', ['ABBA']));
+  assert.ok(!matches('queen', ['ABBA']));
+  assert.ok(!matches('aha', ['ABBA']));
+  assert.ok(!matches('1998', ['1999']));
+  assert.ok(!matches('u3', ['U2']));
+});
+
+test('artiest en titel omgewisseld of in één veld is ook goed', () => {
+  const q = { type: 'typed', accept: { artist: ['ABBA'], title: ['Dancing Queen'] } };
+  const punten = (artist, title, vraag = q) => score(vraag, { a: { value: { artist, title }, at: 1 } }).a.points;
+  assert.equal(punten('abba', 'dancing queen'), 4);
+  assert.equal(punten('dancing queen', 'abba'), 4);
+  assert.equal(punten('abba, dancing queen', ''), 4);
+  assert.equal(punten('', 'Dancing Queen - ABBA'), 4);
+  assert.equal(punten('queen', 'dancing queen'), 2);
+  assert.equal(punten('queen dancing queen', ''), 0);
+  assert.equal(punten('dancing queen', ''), 2);
+  const zelfde = { type: 'typed', accept: { artist: ['Black Sabbath'], title: ['Black Sabbath'] } };
+  assert.equal(punten('Black Sabbath', '', zelfde), 2); // één antwoord telt niet dubbel
+  const kort = { type: 'typed', accept: { artist: ['U2'], title: ['With or Without You'] } };
+  assert.equal(punten('', 'with or without you', kort), 2); // de artiest krijg je niet cadeau
+});
+
 test('snelste goede antwoord krijgt een extra punt', () => {
   const r = score(Q('q-stofzuiger'), { a: { value: 1, at: 900 }, b: { value: 1, at: 300 }, c: { value: 0, at: 100 } });
   assert.deepEqual([r.a.points, r.b.points, r.c.points], [3, 4, 0]);
