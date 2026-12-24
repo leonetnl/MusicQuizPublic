@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december, pakket 8 tot en met 11 op 24 december): antwoord, jaartallen en achtergrondverhaal. De liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december, pakket 8 tot en met 12 op 24 december): antwoord, jaartallen en achtergrondverhaal. De liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -460,3 +460,42 @@ Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRa
 - `11-lala`: https://en.wikipedia.org/wiki/The_Memory_Remains
 - `11-koor`: https://en.wikipedia.org/wiki/Conquest_of_Paradise_(song)
 - `11-robin`: https://en.wikipedia.org/wiki/(Everything_I_Do)_I_Do_It_for_You
+
+## 12-twintig
+
+- `12-boot`: https://en.wikipedia.org/wiki/Sabrina_Carpenter
+- `12-telefoon`: https://en.wikipedia.org/wiki/Happier_Than_Ever_(song)
+- `12-dansers`: https://en.wikipedia.org/wiki/Treat_People_with_Kindness
+- `12-vrienden`: https://en.wikipedia.org/wiki/Stick_Season_(song) , https://lrclib.net
+- `12-schoenen`: https://nl.wikipedia.org/wiki/Automatisch_(Flemming) , https://lrclib.net
+- `12-gebed`: https://en.wikipedia.org/wiki/Beautiful_Things_(Benson_Boone_song)
+- `12-koffie`: https://en.wikipedia.org/wiki/Too_Sweet
+- `12-record`: https://en.wikipedia.org/wiki/Lose_Control_(Teddy_Swims_song)
+- `12-icarus`: https://en.wikipedia.org/wiki/Zitti_e_buoni
+- `12-vermist`: https://en.wikipedia.org/wiki/Where_Is_My_Husband!
+- `12-naam`: https://nl.wikipedia.org/wiki/Son_Mieux , https://nl.wikipedia.org/wiki/Multicolor
+- `12-horeca`: https://nl.wikipedia.org/wiki/Ik_wil_dansen
+- `12-bank`: https://nl.wikipedia.org/wiki/Bankzitters
+- `12-soldaat`: https://nl.wikipedia.org/wiki/Soldier_On
+- `12-stilte`: https://nl.wikipedia.org/wiki/Morgen_wordt_fantastisch
+- `12-j2020`: jaartallen volgens de Top 2000
+- `12-school`: https://en.wikipedia.org/wiki/BRIT_School , https://en.wikipedia.org/wiki/Raye_(singer) , https://en.wikipedia.org/wiki/Olivia_Dean , https://en.wikipedia.org/wiki/Lola_Young_(singer)
+- `12-j2025`: https://en.wikipedia.org/wiki/Olivia_Dean , jaartallen volgens de Top 2000
+- `12-v1`: https://nl.wikipedia.org/wiki/Nu_wij_niet_meer_praten , jaartallen volgens de Top 2000
+- `12-v2`: jaartallen volgens de Top 2000
+- `12-leeftijd`: https://en.wikipedia.org/wiki/30_(album)
+- `12-talen`: https://en.wikipedia.org/wiki/Lux_(Rosal%C3%ADa_album)
+- `12-donut`: https://en.wikipedia.org/wiki/Chappell_Roan
+- `12-liefde`: https://en.wikipedia.org/wiki/Dua_Lipa , https://en.wikipedia.org/wiki/Training_Season_(song)
+- `12-ketnet`: https://nl.wikipedia.org/wiki/Pommelien_Thijs
+- `12-boos`: https://en.wikipedia.org/wiki/Good_4_U
+- `12-toverspreuk`: https://en.wikipedia.org/wiki/Abracadabra_(Lady_Gaga_song)
+- `12-engel`: https://nl.wikipedia.org/wiki/Marco_Schuitmaker
+- `12-steve`: https://en.wikipedia.org/wiki/Joe_Keery
+- `12-maya`: https://en.wikipedia.org/wiki/Sabrina_Carpenter
+- `12-strand`: https://en.wikipedia.org/wiki/Harry_Styles
+- `12-huis`: https://en.wikipedia.org/wiki/Alex_Warren
+- `12-lang`: https://en.wikipedia.org/wiki/All_Too_Well
+- `12-acteur`: https://en.wikipedia.org/wiki/All_My_Love_(Coldplay_song)
+- `12-hel`: https://en.wikipedia.org/wiki/L%27enfer_(song)
+- `12-stenen`: https://en.wikipedia.org/wiki/Hackney_Diamonds , https://en.wikipedia.org/wiki/Sweet_Sounds_of_Heaven
