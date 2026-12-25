@@ -41,7 +41,7 @@ export function soort({ genres, decennia }) {
 /** Een pakket met een fout slaan we over, zodat de andere gewoon speelbaar blijven. Een map die er niet is, telt als leeg. */
 export async function loadPacks(dir, { voor = '', label = '' } = {}) {
   const packs = [], files = await readdir(dir).catch(e => { if (e.code === 'ENOENT') return []; throw e; });
-  for (const f of files.filter(f => f.endsWith('.js')).sort()) {
+  for (const f of files.filter(f => f.endsWith('.js')).sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }))) {
     try {
       const file = path.join(dir, f), { mtimeMs } = await stat(file); // de tijd in het adres: na een wijziging leest Node het bestand opnieuw
       const m = await import(pathToFileURL(file).href + '?v=' + mtimeMs), id = voor + f.slice(0, -3);

@@ -92,8 +92,8 @@ if (!args.includes('--offline')) {
     }
     // Elk nummer staat in de Top 2000. Vergelijken zonder toevoegingen als (Albumversie) of - Remastered; bij duo's is één naam genoeg.
     try {
-      const plat = s => norm(s.replace(/['’]n /gi, 'een ')).replace(/ /g, ''), titels = s => [s, s.replace(/\(.*?\)|\[.*?\]/g, ''), s.replace(/ - .*/, '')].map(plat).filter(Boolean);
-      const namen = s => [s, ...s.split(/\s*(?:&|,|\/|\bfeat\b\.?|\bft\b\.?|\band\b|\ben\b|\bx\b|\bmet\b)\s*/i)].map(x => plat(x.replace(/^(the|dj) /i, '').replace(/\./g, ''))).filter(Boolean);
+      const plat = s => norm(s.replace(/['’]n /gi, 'een ').replace(/whiskey/gi, 'whisky')).replace(/ /g, ''), titels = s => [s, s.replace(/\((\d{4}) version\)/i, '$1').replace(/\(.*?\)|\[.*?\]/g, ''), s.replace(/ - .*/, '')].map(plat).filter(Boolean);
+      const namen = s => [s, ...s.split(/\s*(?:&|,|\/|\bfeat\b\.?|\bft\b\.?|\band\b|\ben\b|\bx\b|\bmet\b)\s*/i)].map(x => plat(x.replace(/^(the|dj) | experience$/gi, '').replace(/\./g, ''))).filter(Boolean);
       const lijst = (await top2000()).map(x => ({ t: titels(x.titel), a: namen(x.artiest) }));
       for (const q of Q) for (const x of media(q).filter(x => typeof x === 'number')) {
         const t = info.get(x); if (!t) continue;

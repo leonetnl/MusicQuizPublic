@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december): antwoord, jaartallen en achtergrondverhaal. De veertien liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december, pakket 8 tot en met 12 op 24 december): antwoord, jaartallen en achtergrondverhaal. De liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -298,3 +298,204 @@ Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRa
 - `7-hadfield`: https://en.wikipedia.org/wiki/Chris_Hadfield
 - `7-voyager`: https://en.wikipedia.org/wiki/Here_Comes_the_Sun , https://en.wikipedia.org/wiki/Voyager_Golden_Record
 - `7-parsons`: https://en.wikipedia.org/wiki/Alan_Parsons
+
+## 8-onderweg
+
+Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+
+- `8-nowhere`: https://en.wikipedia.org/wiki/Road_to_Nowhere
+- `8-karma`: https://en.wikipedia.org/wiki/Karma_Police
+- `8-file`: https://en.wikipedia.org/wiki/Everybody_Hurts
+- `8-license`: https://en.wikipedia.org/wiki/Drivers_License_(song) , https://lrclib.net
+- `8-verleden`: https://nl.wikipedia.org/wiki/Onderweg_(Abel) , https://lrclib.net
+- `8-highway`: https://en.wikipedia.org/wiki/Highway_to_Hell_(song)
+- `8-country`: https://en.wikipedia.org/wiki/Take_Me_Home,_Country_Roads
+- `8-california`: https://en.wikipedia.org/wiki/California_Love
+- `8-sailaway`: https://en.wikipedia.org/wiki/Orinoco_Flow
+- `8-midnight`: https://en.wikipedia.org/wiki/Don%27t_Stop_Believin%27
+- `8-trojka`: https://nl.wikipedia.org/wiki/Dodenrit
+- `8-spanje`: https://nl.wikipedia.org/wiki/Holiday_in_Spain
+- `8-achtbaan`: https://nl.wikipedia.org/wiki/Danny_Vera , https://www.dutchnews.nl/2020/12/dutch-country-singer-danny-vera-dethrones-queen-in-top-2000-records/
+- `8-europapa`: https://nl.wikipedia.org/wiki/Europapa , https://nl.wikipedia.org/wiki/New_Kids
+- `8-verkeer`: https://nl.wikipedia.org/wiki/Traffic_(Ti%C3%ABsto) , https://en.wikipedia.org/wiki/Ti%C3%ABsto , https://en.wikipedia.org/wiki/Afrojack , https://en.wikipedia.org/wiki/Hardwell
+- `8-j1973`: https://en.wikipedia.org/wiki/Midnight_Train_to_Georgia , https://en.wikipedia.org/wiki/Long_Train_Runnin%27 , https://en.wikipedia.org/wiki/Nutbush_City_Limits
+- `8-j2006`: https://en.wikipedia.org/wiki/Chasing_Cars , https://en.wikipedia.org/wiki/Welcome_to_the_Black_Parade , https://en.wikipedia.org/wiki/Starlight_(Muse_song)
+- `8-landkaart`: https://en.wikipedia.org/wiki/A_Horse_with_No_Name , https://en.wikipedia.org/wiki/Dust_in_the_Wind , https://en.wikipedia.org/wiki/If_You_Leave_Me_Now
+- `8-v1`: https://en.wikipedia.org/wiki/I_Walk_the_Line , https://en.wikipedia.org/wiki/Homeward_Bound_(Simon_%26_Garfunkel_song) , https://en.wikipedia.org/wiki/Sailing_(Sutherland_Brothers_song) , https://en.wikipedia.org/wiki/Walk_of_Life
+- `8-v2`: https://en.wikipedia.org/wiki/Are_You_Gonna_Go_My_Way_(song) , https://en.wikipedia.org/wiki/By_the_Way_(Red_Hot_Chili_Peppers_song) , https://en.wikipedia.org/wiki/Empire_State_of_Mind , https://en.wikipedia.org/wiki/Texas_Hold_%27Em_(song)
+- `8-hoes1`: https://en.wikipedia.org/wiki/Band_on_the_Run
+- `8-hoes2`: https://en.wikipedia.org/wiki/The_Joshua_Tree
+- `8-guus`: https://en.wikipedia.org/wiki/Guus_Meeuwis
+- `8-eras`: https://en.wikipedia.org/wiki/Taylor_Swift , https://en.wikipedia.org/wiki/The_Eras_Tour
+- `8-boss`: https://en.wikipedia.org/wiki/Bruce_Springsteen , https://americansongwriter.com/watch-courteney-cox-recreate-her-iconic-dance-from-bruce-springsteens-dancing-in-the-dark-video-40-years-later
+- `8-fastcar`: https://en.wikipedia.org/wiki/Fast_Car
+- `8-carousel`: https://en.wikipedia.org/wiki/You%27ll_Never_Walk_Alone
+- `8-jar`: https://en.wikipedia.org/wiki/Whiskey_in_the_Jar
+- `8-boeven`: https://en.wikipedia.org/wiki/Con_Air , https://en.wikipedia.org/wiki/Sweet_Home_Alabama , https://www.imdb.com/title/tt0118880/quotes
+- `8-tourbus`: https://en.wikipedia.org/wiki/Tiny_Dancer , https://ultimateclassicrock.com/almost-famous-tiny-dancer/
+- `8-alaska`: https://en.wikipedia.org/wiki/Hard_Sun_(song) , https://en.wikipedia.org/wiki/Into_the_Wild_(film)
+- `8-schip`: https://en.wikipedia.org/wiki/My_Heart_Will_Go_On
+- `8-mijl`: https://en.wikipedia.org/wiki/I%27m_Gonna_Be_(500_Miles)
+- `8-passagier`: https://en.wikipedia.org/wiki/Lust_for_Life_(Iggy_Pop_album)
+- `8-laatste`: https://en.wikipedia.org/wiki/Children_(composition)
+- `8-memphis`: https://en.wikipedia.org/wiki/Walking_in_Memphis
+
+## 9-weer
+
+Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+
+- `9-woestijn`: https://en.wikipedia.org/wiki/Frozen_(Madonna_song)
+- `9-strand`: https://en.wikipedia.org/wiki/The_Boys_of_Summer_(song)
+- `9-koppel`: https://en.wikipedia.org/wiki/Wake_Me_Up_When_September_Ends
+- `9-knieen`: https://en.wikipedia.org/wiki/Set_Fire_to_the_Rain , https://lrclib.net
+- `9-blauw`: https://nl.wikipedia.org/wiki/Blauwe_dag , https://nl.wikipedia.org/wiki/Suzan_%26_Freek , https://lrclib.net
+- `9-bui`: https://en.wikipedia.org/wiki/Have_You_Ever_Seen_the_Rain
+- `9-gitaar`: https://en.wikipedia.org/wiki/Summer_of_%2769
+- `9-dubai`: https://en.wikipedia.org/wiki/Thunder_(Imagine_Dragons_song)
+- `9-finland`: https://en.wikipedia.org/wiki/Sandstorm_(instrumental)
+- `9-fluiten`: https://en.wikipedia.org/wiki/Wind_of_Change_(Scorpions_song)
+- `9-rambler`: https://en.wikipedia.org/wiki/Sausalito_Summernight , https://nl.wikipedia.org/wiki/Diesel_(band)
+- `9-maffay`: https://nl.wikipedia.org/wiki/Het_werd_zomer
+- `9-pessimist`: https://nl.wikipedia.org/wiki/Als_de_zon_schijnt , https://lrclib.net
+- `9-middernacht`: https://lrclib.net
+- `9-lustrum`: https://nl.wikipedia.org/wiki/%27t_Dondert_en_%27t_bliksemt
+- `9-j1970`: https://en.wikipedia.org/wiki/Bridge_over_Troubled_Water_(song) , https://en.wikipedia.org/wiki/Fire_and_Rain_(song)
+- `9-j2008`: https://en.wikipedia.org/wiki/One_Day_like_This , https://en.wikipedia.org/wiki/Viva_la_Vida
+- `9-bericht`: https://en.wikipedia.org/wiki/Waitin%27_on_a_Sunny_Day
+- `9-v1`: https://en.wikipedia.org/wiki/Lovely_Day_(song) , https://en.wikipedia.org/wiki/Beautiful_Day
+- `9-v2`: https://en.wikipedia.org/wiki/It%27s_Raining_Men
+- `9-hoes1`: https://en.wikipedia.org/wiki/The_Freewheelin%27_Bob_Dylan
+- `9-hoes2`: https://en.wikipedia.org/wiki/Fine_Line_(Harry_Styles_album) , https://en.wikipedia.org/wiki/Watermelon_Sugar
+- `9-bokser`: https://en.wikipedia.org/wiki/Billy_Joel
+- `9-goirle`: https://nl.wikipedia.org/wiki/Floor_Jansen , https://en.wikipedia.org/wiki/Floor_Jansen
+- `9-katoen`: https://en.wikipedia.org/wiki/Johnny_Cash , https://en.wikipedia.org/wiki/Ring_of_Fire_(song)
+- `9-opera`: https://en.wikipedia.org/wiki/Summertime_(George_Gershwin_song) , https://nl.wikipedia.org/wiki/Brainbox_(band)
+- `9-taart`: https://en.wikipedia.org/wiki/MacArthur_Park_(song) , https://en.wikipedia.org/wiki/Richard_Harris
+- `9-vlaams`: https://nl.wikipedia.org/wiki/Door_de_wind
+- `9-tijger`: https://en.wikipedia.org/wiki/In_the_Air_Tonight
+- `9-draak`: https://en.wikipedia.org/wiki/I_See_Fire
+- `9-koepel`: https://en.wikipedia.org/wiki/We_Don%27t_Need_Another_Hero_(Thunderdome)
+- `9-moeders`: https://en.wikipedia.org/wiki/Cold_Little_Heart
+- `9-onweer`: https://en.wikipedia.org/wiki/Thunder , https://nl.wikipedia.org/wiki/Storm_and_Thunder
+- `9-seizoenen`: https://en.wikipedia.org/wiki/Four_Seasons_in_One_Day
+- `9-orkaan`: https://en.wikipedia.org/wiki/Hurricane_(Bob_Dylan_song)
+- `9-herfst`: https://en.wikipedia.org/wiki/Forever_Autumn_(song)
+
+## 10-namen
+
+Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+
+- `10-kostuums`: https://en.wikipedia.org/wiki/Dani_California
+- `10-grens`: https://en.wikipedia.org/wiki/Nikita_(song)
+- `10-tuinbroek`: https://en.wikipedia.org/wiki/Come_On_Eileen
+- `10-afstand`: https://en.wikipedia.org/wiki/Hey_There_Delilah , https://lrclib.net
+- `10-fietser`: https://nl.wikipedia.org/wiki/Jimmy_(Boudewijn_de_Groot) , https://lrclib.net
+- `10-tegels`: https://en.wikipedia.org/wiki/Billie_Jean
+- `10-parijs`: https://en.wikipedia.org/wiki/Roxanne_(The_Police_song)
+- `10-kroeg`: https://en.wikipedia.org/wiki/Mr._Jones_(Counting_Crows_song)
+- `10-baby`: https://en.wikipedia.org/wiki/Angie_(song)
+- `10-tsaar`: https://en.wikipedia.org/wiki/Rasputin_(song)
+- `10-annabel`: https://nl.wikipedia.org/wiki/Annabel_(lied)
+- `10-trompet`: https://nl.wikipedia.org/wiki/Jan_Klaassen_de_trompetter
+- `10-westbroek`: https://nl.wikipedia.org/wiki/Zelfs_je_naam_is_mooi
+- `10-duo`: https://nl.wikipedia.org/wiki/Acda_en_De_Munnik
+- `10-rosie`: https://nl.wikipedia.org/wiki/Rosie_(Claw_Boys_Claw)
+- `10-j1968`: https://en.wikipedia.org/wiki/Hey_Jude , https://en.wikipedia.org/wiki/Jumpin%27_Jack_Flash
+- `10-j1976`: https://en.wikipedia.org/wiki/Rhiannon_(song) , https://en.wikipedia.org/wiki/Fernando_(song) , https://en.wikipedia.org/wiki/Don%27t_Go_Breaking_My_Heart
+- `10-doop`: https://en.wikipedia.org/wiki/Personal_Jesus
+- `10-v1`: https://en.wikipedia.org/wiki/Rosanna_(song) , https://en.wikipedia.org/wiki/Annie%27s_Song , https://en.wikipedia.org/wiki/Stan_(song)
+- `10-v2`: https://en.wikipedia.org/wiki/Kayleigh_(song) , https://en.wikipedia.org/wiki/Jeremy_(song) , https://en.wikipedia.org/wiki/The_Fate_of_Ophelia
+- `10-hoes1`: https://en.wikipedia.org/wiki/The_Rise_and_Fall_of_Ziggy_Stardust_and_the_Spiders_from_Mars
+- `10-hoes2`: https://en.wikipedia.org/wiki/Grace_(Jeff_Buckley_album)
+- `10-piraat`: https://en.wikipedia.org/wiki/Billie_Eilish
+- `10-viool`: https://nl.wikipedia.org/wiki/Herman_van_Veen
+- `10-school`: https://en.wikipedia.org/wiki/Alice_Cooper
+- `10-janis`: https://en.wikipedia.org/wiki/Me_and_Bobby_McGee
+- `10-sue`: https://en.wikipedia.org/wiki/A_Boy_Named_Sue
+- `10-dansen`: https://en.wikipedia.org/wiki/Mr._Bojangles_(song)
+- `10-graduate`: https://en.wikipedia.org/wiki/Mrs._Robinson
+- `10-montmartre`: https://en.wikipedia.org/wiki/Am%C3%A9lie
+- `10-pop`: https://en.wikipedia.org/wiki/What_Was_I_Made_For%3F , https://en.wikipedia.org/wiki/Billie_Eilish
+- `10-maffia`: https://en.wikipedia.org/wiki/Goodfellas , https://en.wikipedia.org/wiki/Layla
+- `10-al`: https://en.wikipedia.org/wiki/You_Can_Call_Me_Al
+- `10-vincent`: https://en.wikipedia.org/wiki/Vincent_(Don_McLean_song)
+- `10-jolene`: https://en.wikipedia.org/wiki/Jolene_(song)
+- `10-rigby`: https://en.wikipedia.org/wiki/Eleanor_Rigby
+
+## 11-negentig
+
+- `11-show`: https://en.wikipedia.org/wiki/In_Bloom
+- `11-agenten`: https://en.wikipedia.org/wiki/Ill_Communication , https://en.wikipedia.org/wiki/Beastie_Boys
+- `11-stoel`: https://en.wikipedia.org/wiki/Black_or_White
+- `11-bruiloft`: https://en.wikipedia.org/wiki/Ironic_(song) , https://lrclib.net
+- `11-stil`: https://nl.wikipedia.org/wiki/Stil_in_mij , https://lrclib.net
+- `11-roep`: https://en.wikipedia.org/wiki/What%27s_Up%3F_(4_Non_Blondes_song)
+- `11-zondag`: https://en.wikipedia.org/wiki/Lemon_Tree_(Fool%27s_Garden_song)
+- `11-sinaasappel`: https://en.wikipedia.org/wiki/Don%27t_Speak
+- `11-hakken`: https://nl.wikipedia.org/wiki/Wonderfull_Days
+- `11-wakker`: https://en.wikipedia.org/wiki/Insomnia_(Faithless_song)
+- `11-motor`: https://nl.wikipedia.org/wiki/Going_to_the_Run
+- `11-fries`: https://nl.wikipedia.org/wiki/In_nije_dei
+- `11-hout`: https://nl.wikipedia.org/wiki/De_Poema%27s
+- `11-acteur`: https://nl.wikipedia.org/wiki/Antonie_Kamerling
+- `11-aarde`: https://nl.wikipedia.org/wiki/Gaia_(Valensia)
+- `11-j1991`: https://en.wikipedia.org/wiki/Shiny_Happy_People , jaartallen volgens de Top 2000
+- `11-j1999`: https://en.wikipedia.org/wiki/She%27s_the_One_(World_Party_song) , jaartallen volgens de Top 2000
+- `11-prijs`: https://en.wikipedia.org/wiki/Can_You_Feel_the_Love_Tonight , https://en.wikipedia.org/wiki/You%27ll_Be_in_My_Heart , https://en.wikipedia.org/wiki/Streets_of_Philadelphia
+- `11-v1`: https://en.wikipedia.org/wiki/I%27d_Do_Anything_for_Love_(But_I_Won%27t_Do_That) , jaartallen volgens de Top 2000
+- `11-v2`: https://en.wikipedia.org/wiki/Ode_to_My_Family , jaartallen volgens de Top 2000
+- `11-straat`: https://en.wikipedia.org/wiki/(What%27s_the_Story)_Morning_Glory%3F
+- `11-sprong`: https://en.wikipedia.org/wiki/Play_(Moby_album)
+- `11-model`: https://en.wikipedia.org/wiki/Whitney_Houston
+- `11-bord`: https://nl.wikipedia.org/wiki/Paul_de_Leeuw
+- `11-canada`: https://en.wikipedia.org/wiki/Shania_Twain
+- `11-gescheurd`: https://en.wikipedia.org/wiki/Torn_(Ednaswap_song)
+- `11-dennen`: https://en.wikipedia.org/wiki/In_the_Pines
+- `11-niets`: https://en.wikipedia.org/wiki/When_You_Say_Nothing_at_All
+- `11-strand`: https://en.wikipedia.org/wiki/Wicked_Game
+- `11-aftiteling`: https://en.wikipedia.org/wiki/Exit_Music_(For_a_Film)
+- `11-kaarten`: https://en.wikipedia.org/wiki/Shape_of_My_Heart_(Sting_song)
+- `11-rozen`: https://en.wikipedia.org/wiki/You_Could_Be_Mine , https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day
+- `11-kaars`: https://en.wikipedia.org/wiki/Candle_in_the_Wind_1997
+- `11-lala`: https://en.wikipedia.org/wiki/The_Memory_Remains
+- `11-koor`: https://en.wikipedia.org/wiki/Conquest_of_Paradise_(song)
+- `11-robin`: https://en.wikipedia.org/wiki/(Everything_I_Do)_I_Do_It_for_You
+
+## 12-twintig
+
+- `12-boot`: https://en.wikipedia.org/wiki/Sabrina_Carpenter
+- `12-telefoon`: https://en.wikipedia.org/wiki/Happier_Than_Ever_(song)
+- `12-dansers`: https://en.wikipedia.org/wiki/Treat_People_with_Kindness
+- `12-vrienden`: https://en.wikipedia.org/wiki/Stick_Season_(song) , https://lrclib.net
+- `12-schoenen`: https://nl.wikipedia.org/wiki/Automatisch_(Flemming) , https://lrclib.net
+- `12-gebed`: https://en.wikipedia.org/wiki/Beautiful_Things_(Benson_Boone_song)
+- `12-koffie`: https://en.wikipedia.org/wiki/Too_Sweet
+- `12-record`: https://en.wikipedia.org/wiki/Lose_Control_(Teddy_Swims_song)
+- `12-icarus`: https://en.wikipedia.org/wiki/Zitti_e_buoni
+- `12-vermist`: https://en.wikipedia.org/wiki/Where_Is_My_Husband!
+- `12-naam`: https://nl.wikipedia.org/wiki/Son_Mieux , https://nl.wikipedia.org/wiki/Multicolor
+- `12-horeca`: https://nl.wikipedia.org/wiki/Ik_wil_dansen
+- `12-bank`: https://nl.wikipedia.org/wiki/Bankzitters
+- `12-soldaat`: https://nl.wikipedia.org/wiki/Soldier_On
+- `12-stilte`: https://nl.wikipedia.org/wiki/Morgen_wordt_fantastisch
+- `12-j2020`: jaartallen volgens de Top 2000
+- `12-school`: https://en.wikipedia.org/wiki/BRIT_School , https://en.wikipedia.org/wiki/Raye_(singer) , https://en.wikipedia.org/wiki/Olivia_Dean , https://en.wikipedia.org/wiki/Lola_Young_(singer)
+- `12-j2025`: https://en.wikipedia.org/wiki/Olivia_Dean , jaartallen volgens de Top 2000
+- `12-v1`: https://nl.wikipedia.org/wiki/Nu_wij_niet_meer_praten , jaartallen volgens de Top 2000
+- `12-v2`: jaartallen volgens de Top 2000
+- `12-leeftijd`: https://en.wikipedia.org/wiki/30_(album)
+- `12-talen`: https://en.wikipedia.org/wiki/Lux_(Rosal%C3%ADa_album)
+- `12-donut`: https://en.wikipedia.org/wiki/Chappell_Roan
+- `12-liefde`: https://en.wikipedia.org/wiki/Dua_Lipa , https://en.wikipedia.org/wiki/Training_Season_(song)
+- `12-ketnet`: https://nl.wikipedia.org/wiki/Pommelien_Thijs
+- `12-boos`: https://en.wikipedia.org/wiki/Good_4_U
+- `12-toverspreuk`: https://en.wikipedia.org/wiki/Abracadabra_(Lady_Gaga_song)
+- `12-engel`: https://nl.wikipedia.org/wiki/Marco_Schuitmaker
+- `12-steve`: https://en.wikipedia.org/wiki/Joe_Keery
+- `12-maya`: https://en.wikipedia.org/wiki/Sabrina_Carpenter
+- `12-strand`: https://en.wikipedia.org/wiki/Harry_Styles
+- `12-huis`: https://en.wikipedia.org/wiki/Alex_Warren
+- `12-lang`: https://en.wikipedia.org/wiki/All_Too_Well
+- `12-acteur`: https://en.wikipedia.org/wiki/All_My_Love_(Coldplay_song)
+- `12-hel`: https://en.wikipedia.org/wiki/L%27enfer_(song)
+- `12-stenen`: https://en.wikipedia.org/wiki/Hackney_Diamonds , https://en.wikipedia.org/wiki/Sweet_Sounds_of_Heaven

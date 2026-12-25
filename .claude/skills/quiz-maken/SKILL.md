@@ -8,6 +8,7 @@ description: Maakt, breidt uit en controleert vragenpakketten voor de muziekquiz
 Een pakket is een JavaScript-bestand in `content/packs/`. Het spel controleert bij het starten alleen de vorm. Of een antwoord klopt, een clip speelt en een vraag leuk is, moet hier geregeld worden: op de avond zelf is er geen tweede kans.
 
 Lees vóór het schrijven:
+- `references/vraagtypes.md`: alle antwoordvormen, media en invalshoeken, met hun grenzen, en wat er nog kan zonder nieuwe code.
 - `references/spellen.md`: per spel de vaste waarden, een voorbeeld en de valkuilen.
 - een bestaand volledig pakket, bijvoorbeeld `content/packs/5-jukebox.js`, voor toon en niveau.
 
@@ -36,6 +37,8 @@ Standaardopbouw (rondes uit `content/spellen.js`):
 
 Bij een korter of thematisch pakket mag een ronde weg of een andere verhouding krijgen. Houd wel afwisseling, zet vragen van hetzelfde spel bij elkaar (elk nieuw spel krijgt uitleg op tv) en eindig met `alles`.
 
+De 13 spellen in de tabel zijn de basis. Vraagt de gebruiker om iets nieuws, of past een thema er slecht in, kies dan een variant uit `references/vraagtypes.md`, deel 4.
+
 ## 2. Nummers kiezen
 
 **Alleen nummers uit de Top 2000.** Elk nummer dat in een vraag of onthulling klinkt of waar de vraag over gaat, staat in de Top 2000 van NPO Radio 2, editie 2026 (het adres staat bovenaan `scripts/zoek.mjs`). Dat geldt ook voor de platen bij `jaar` en `volgorde`, het nummer bij een hoes of artiest, en allebei de versies bij `origineel`. Foute opties hoeven er niet in te staan. `controle.mjs` geeft een FOUT bij elke track die niet in de lijst staat.
@@ -55,9 +58,10 @@ node .claude/skills/quiz-maken/scripts/zoek.mjs top2000 "golden earring"        
 
 Hoog in de lijst betekent meestal makkelijk. De lijst is wel eenzijdig: veel rock en klassiekers, weinig dance, hiphop, metal, carnaval, kinderliedjes en recente hits. Zoek daarom gericht op artiesten uit die hoeken, zodat ze toch meedoen voor zover ze in de lijst staan.
 
-Maak dan een lijst van alle nummers met spel, jaar, genre en land, voordat je vragen uitschrijft. Zo zie je scheefgroei op tijd:
+Maak dan een lijst van alle nummers met spel, invalshoek, jaar, genre en land, voordat je vragen uitschrijft. Zo zie je scheefgroei op tijd:
 - **Herkenbaar**: de meeste nummers kent bijna iedereen van het refrein. Reken op ongeveer de helft makkelijk, een derde gemiddeld en een paar lastige.
 - **Gespreid**: bij een algemeen pakket alle decennia vanaf de jaren 50, met pop, rock, dance, hiphop, metal en Nederlandstalig, voor zover de lijst dat toelaat. Een artiest hooguit één keer als antwoord.
+- **Verschillende invalshoeken**: wissel binnen een ronde af waar de vraag over gaat (`references/vraagtypes.md`, deel 3). Vooral `bodem`, `film`, `kerst` en `inzet` worden snel eentonig.
 - **Voor iedereen iets**: wie alleen jaren 60 of alleen TikTok kent, moet ook punten halen.
 
 Bij een thema geldt spreiding binnen dat thema.
@@ -90,7 +94,7 @@ Houd de bronnen meteen bij; achteraf terugzoeken kost dubbel werk.
 - **`story`** is één tot drie zinnen, 60 tot 220 tekens, met iets dat je morgen doorvertelt. Klinkt er bij de onthulling een nummer dat nog niet genoemd is, sluit dan af met "Je hoort …". Het verhaal wordt voorgelezen, maar verschijnt zonder quizmaster ook op tv: geen spelregels of aanwijzingen voor de quizmaster.
 - **`accept`** bevat ook gangbare andere schrijfwijzen, afkortingen en korte titels. Hoofdletters, accenten, lidwoorden en kleine typefouten vangt het spel zelf op.
 - **Taal**: gewoon Nederlands, gekrulde aanhalingstekens (“ ” en ’). Geen vragen die leunen op iemands leed, uiterlijk of afkomst.
-- **Songteksten**: citeer alleen de ene regel die Zing door nodig heeft.
+- **Songteksten**: citeer alleen de ene regel die Zing door nodig heeft. De opties staan in de taal van het liedje, zodat je ze kunt meezingen.
 
 Verdeel de goede antwoorden gelijk over de vier posities, zonder patroon.
 
