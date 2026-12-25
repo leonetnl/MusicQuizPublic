@@ -14,6 +14,12 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 #gate-adres{max-width:36em;margin:0;padding:14px 18px;background:#fff;color:var(--ink);font-weight:600}#gate-adres a{color:inherit;white-space:nowrap}#gate-adres[hidden]{display:none}
 #gate-msg{min-height:1.4em;color:var(--roze);font-weight:600}
 #offline{position:fixed;z-index:95;left:50%;top:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 26px;border-radius:99px;font-size:22px}
+/* volledig scherm: de knop valt pas op als je de muis beweegt, en is weg zodra alleen de quiz in beeld is */
+#vol{position:fixed;z-index:96;right:14px;top:14px;width:44px;height:44px;padding:10px;border:0;border-radius:0;background:var(--ink);color:#fff;opacity:.35;cursor:pointer;transition:opacity .2s}#vol svg{display:block;width:100%;height:100%}
+.wake #vol,#vol:hover,#vol:focus-visible{opacity:.9}#vol:focus-visible{outline:4px solid var(--roze);outline-offset:3px}
+#vol-msg{position:fixed;z-index:96;right:14px;top:68px;max-width:22em;background:var(--ink);color:#fff;padding:12px 18px;font-size:18px;font-weight:600}
+@media (display-mode:fullscreen){#vol{display:none}} /* ook als het venster via het menu al schermvullend staat */
+html.presentatie{overflow:hidden;background:#000}
 
 /* rail met spelers */
 #rail{position:absolute;left:60px;right:60px;bottom:26px;height:150px;display:flex;justify-content:center;gap:26px;z-index:20}

@@ -57,7 +57,7 @@ Sla je stap 3 over, dan is het spelerswachtwoord `kerstplaat` en krijg je bij el
    npm start
    ```
    In de terminal verschijnen de adressen en wachtwoorden. Vraagt je computer of Node verbindingen mag ontvangen? Kies **Sta toe**, anders komen de telefoons er niet in.
-2. **Tv**: log in Chrome in op youtube.com als je Premium hebt. Open daarna `http://localhost:2000/tv`, vul het quizmaster-wachtwoord in en druk op **F** voor volledig scherm. Hangt er een andere computer aan de tv dan die waar het spel op draait? Open daar dan niet het ip-adres, maar het adres met een naam: `http://192-168-1-20.sslip.io:2000/tv` als het ip-adres `192.168.1.20` is. Op een ip-adres weigert YouTube veel clips.
+2. **Tv**: log in Chrome in op youtube.com als je Premium hebt. Open daarna `http://localhost:2000/tv`, vul het quizmaster-wachtwoord in en klik rechtsboven op de knop voor volledig scherm (of druk op **F**). Met **Escape** ga je terug. Hangt er een andere computer aan de tv dan die waar het spel op draait? Open daar dan niet het ip-adres, maar het adres met een naam: `http://192-168-1-20.sslip.io:2000/tv` als het ip-adres `192.168.1.20` is. Op een ip-adres weigert YouTube veel clips.
 3. **Quizmaster**: open op je telefoon het quizmaster-adres uit de terminal, bijvoorbeeld `http://192.168.1.20:2000/host`, en vul hetzelfde wachtwoord in.
 4. **Spelers**: scan de QR-code op de tv, vul je naam in en kies een kop of foto.
 5. Kies op de afstandsbediening een quiz en tik op **Start de show**.
