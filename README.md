@@ -41,6 +41,13 @@ De tv toont de vragen en speelt de muziek. De spelers antwoorden op hun telefoon
    ```
    Kopiëren gaat met `cp .env.example .env` (Mac, Linux) of `copy .env.example .env` (Windows).
 
+Wil je dat gasten makkelijk op je wifi komen? Zet dan ook de naam en het wachtwoord in `.env`. Ze staan daarna op de tv, met een eigen QR-code die een telefoon meteen met de wifi verbindt:
+```
+WIFI_NAME="Ons huis"
+WIFI_PASSWORD="geheim#123"
+```
+Op Windows, Linux en oudere Macs mag je `WIFI_NAME` leeg laten; het spel zoekt de naam dan zelf op. Nieuwere Macs geven hem niet prijs.
+
 Sla je stap 3 over, dan is het spelerswachtwoord `kerstplaat` en krijg je bij elke start een nieuw quizmaster-wachtwoord in de terminal.
 
 ## De quiz starten
@@ -115,6 +122,7 @@ Wil je de foto's vooraf klaarzetten? Zet ze in `avatars/`; de bestandsnaam wordt
 | Clip speelt niet | Het spel schakelt over op een geluidsfragment. Je kunt ook **Speel de clip opnieuw af** proberen, onder **Meer**. |
 | Te vaak een fout wachtwoord | Wacht tien minuten, of start het spel opnieuw. |
 | Spel afgesloten of vastgelopen | Start opnieuw met `npm start`. Spelers en punten zijn bewaard; de lopende vraag begint opnieuw. |
+| Je wilt helemaal opnieuw beginnen | Stop het spel met Ctrl+C en start met `npm run nieuw`. Dat wist de spelers, punten en foto's van de vorige keer. |
 
 ## Spelen met mensen buiten je huis
 

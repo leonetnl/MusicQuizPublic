@@ -11,6 +11,7 @@ import { screens } from '../content/show.js';
 import { Game } from './game.js';
 import { loadAll } from './packs.js';
 import { resolveTracks, wanted } from './media.js';
+import { wifi, wifiCode } from './wifi.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (existsSync(path.join(ROOT, '.env'))) process.loadEnvFile(path.join(ROOT, '.env'));
@@ -180,7 +181,9 @@ async function hello(ws, m) {
     if (!DEMO && /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(url) && lan()[0]) url = 'http://' + lan()[0] + ':' + PORT; // aan 'localhost' heeft een telefoon niets
     game.restarted(); // een (her)laden tv begint weer bij de eerste plaat
     const link = url.replace(/\/$/, '') + '/#' + encodeURIComponent(JOIN);
-    return enter(ws, 'tv', { url: url.replace(/^https?:\/\//, ''), password: JOIN, songs: screens, tracks, packTracks: Object.fromEntries(packs.map(p => [p.id, wanted(p.questions)])), qr: await QRCode.toString(link, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' }) });
+    const net = DEMO ? null : await wifi();
+    if (net) net.qr = await QRCode.toString(wifiCode(net), { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
+    return enter(ws, 'tv', { url: url.replace(/^https?:\/\//, ''), password: JOIN, wifi: net, songs: screens, tracks, packTracks: Object.fromEntries(packs.map(p => [p.id, wanted(p.questions)])), qr: await QRCode.toString(link, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' }) });
   }
 }
 
@@ -259,6 +262,7 @@ wss.on('connection', (ws, req) => {
 setInterval(() => { for (const ws of wss.clients) ws.budget = 40; }, 2000).unref();
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 15000).unref();
 
+const net = DEMO ? null : await wifi();
 await ruimOp().catch(() => {});
 server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(CONTROLE ? `
   Quiz nakijken: open http://localhost:${PORT}/controle${packs.some(p => p.id === CONTROLE) ? '#' + CONTROLE : ''}
@@ -269,6 +273,7 @@ server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(CONTROLE ?
   tv         http://localhost:${PORT}/tv   (op deze computer)
 ${(lan().length ? lan() : ['localhost']).map(a => `  quizmaster http://${a}:${PORT}/host
   spelers    http://${a}:${PORT}/`).join('\n')}
-  wachtwoord spelers: ${JOIN}   quizmaster: ${PIN}${process.env.HOST_PASSWORD ? '' : ' (willekeurig; zet HOST_PASSWORD in .env)'}
+  wachtwoord spelers: ${JOIN}   quizmaster: ${PIN}${process.env.HOST_PASSWORD ? '' : ' (willekeurig; zet HOST_PASSWORD in .env)'}${net ? `
+  wifi op de tv: ${net.name}` : process.env.WIFI_PASSWORD ? '\n  wifi: de naam van je netwerk is niet te vinden; zet WIFI_NAME in .env, dan komt hij op de tv' : ''}
 `));
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, async () => { await saving; process.exit(0); });

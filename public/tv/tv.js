@@ -129,6 +129,11 @@ function pops(results) {
   }
 }
 
+/** Met wifi in .env: eerst op het netwerk (eigen QR-code), dan pas meedoen. De twee wachtwoorden heten verschillend, zodat niemand ze omwisselt. */
+const stappen = () => h('div.stappen' + (Math.max(info.wifi.name.length, info.wifi.password.length) > 16 ? '.lang' : ''), h('div.wifiqr', svg(info.wifi.qr)), h('div',
+  h('p', h('strong', '1. Wifi'), ' Scan de code hiernaast'), h('p', 'Netwerk: ', h('b', info.wifi.name)), h('p', info.wifi.password ? ['Wachtwoord wifi: ', h('b', info.wifi.password)] : 'Geen wachtwoord nodig'),
+  h('p.twee', h('strong', '2. Meedoen'), ' Scan de plaat'), h('p', 'Of ga naar ', h('b', info.url)), h('p', 'Wachtwoord quiz: ', h('b', info.password))));
+
 // ---- scènes
 const scenes = {
   lobby(root) {
@@ -137,7 +142,7 @@ const scenes = {
     const lines = [t.slice(0, 1), t.slice(1, 3), t.slice(3)].map(x => x.join(' ')).filter(Boolean);
     const h1 = h('h1.big', lines.map(l => h('span', [...l].map(c => c === ' ' ? ' ' : h('i', { style: { display: 'inline-block', fontStyle: 'normal' } }, c)))));
     const rec = h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))), klaar = h('div.klaar', { hidden: true });
-    root.append(h('div.lob', h1, klaar, h('div.hoe', 'Scan de plaat, of ga naar ', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), rec));
+    root.append(h('div.lob' + (info.wifi ? '.metwifi' : ''), h1, info.wifi ? h('div.onder', klaar, stappen()) : [klaar, h('div.hoe', 'Scan de plaat, of ga naar ', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password))], rec));
     slam($$('i', h1)); gsap.from(rec, { x: 1100, rotation: 240, duration: 1.4, ease: 'power3.out' });
     // rustig op en neer deinen: dit scherm staat lang aan, dus niet mee met de muziek
     let deinen; const straks = gsap.delayedCall(1.4, () => { deinen = gsap.to($$('i', h1), { y: -7, rotation: 0, duration: 3.2, ease: 'sine.inOut', stagger: { each: .16, repeat: -1, yoyo: true } }); });
@@ -429,7 +434,7 @@ function over(s) {
     rec.classList.remove('aan'); box.append(h2, h('p', s.auto ? (s.pausedBy ? s.pausedBy + ' drukte op pauze. ' : '') + 'Tik op je telefoon op Speel verder.' : 'De plaat staat even stil. De klok ook.'), rec); gsap.to($('.draai', rec), { rotation: 14, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true, startAt: { rotation: -14 } }); gsap.from(h2.children, { x: -1400, stagger: .1, duration: .8, ease: 'power4.out' });
   } else if (s.screen === 'stand') { const tijd = lootTijd(); leen(tijd); box.className = 'dicht vol open era-' + tijd; box.append(standView(s, scoresOf(s)), s.auto ? h('p.verder', 'Tik op je telefoon op Speel verder.') : ''); sfx.score(); }
   else if (s.screen === 'code') {
-    box.className = 'dicht era-nu code pal-blauw'; box.append(h('h2.big', 'Doe je nog mee?'), h('p', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))));
+    box.className = 'dicht era-nu code pal-blauw'; box.append(h('h2.big', 'Doe je nog mee?'), info.wifi ? h('div.onder', stappen()) : h('p', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))));
   } else {
     const p = P(s.buzzed); if (!p) return; box.className = 'dicht era-nu buzz pal-geel'; const rec = plaat(p.avatar), nm = past(h('h2.big', p.name), 150, 1000); box.append(rec, nm, h('p', s.auto ? 'Typ het maar!' : 'Zeg het maar!'));
     gsap.fromTo(rec, { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: .7, ease: 'back.out(1.8)' }); gsap.from(nm, { x: 900, skewX: -30, duration: .45, ease: 'power4.out' }); gsap.to(rec, { rotation: 5, duration: .12, repeat: -1, yoyo: true, delay: .7 });

@@ -79,6 +79,12 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 .lob .plaat,.code .plaat{position:absolute;left:1090px;top:50px;width:790px}.lob .label,.code .label{inset:21%;background:#fff}
 .qrc{position:absolute;inset:0;display:grid;place-items:center;z-index:3}.qrc svg{width:38%;height:38%;display:block}
 .lob .klaar{position:absolute;left:80px;top:676px;background:var(--acc);color:var(--ink);font-size:42px;font-weight:700;padding:10px 24px;white-space:nowrap}
+/* wifi en meedoen */
+.lob.metwifi h1{font-size:128px;top:70px}.onder{position:absolute;left:80px;bottom:180px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}.lob .onder .klaar{position:static;font-size:36px}
+.stappen{display:flex;align-items:center;gap:28px;background:var(--ink);color:#fff;padding:18px 26px 18px 18px;font-size:32px;line-height:1.4;font-weight:500;max-width:1030px}
+.stappen.lang{font-size:27px}
+.wifiqr{flex:none;width:300px;padding:24px;background:#fff}.wifiqr svg{display:block;width:100%}
+.stappen p,.code .stappen p{position:static;margin:0;font-size:inherit;line-height:inherit;overflow-wrap:anywhere}.stappen .twee,.code .stappen .twee{margin-top:14px}.stappen strong{color:var(--acc);margin-right:8px}.stappen b,.code .stappen b{background:#fff;color:var(--ink);padding:1px 12px}
 /* line-up */
 .line .plaat{position:absolute;width:820px;left:120px;top:90px}.line h2{position:absolute;left:1010px;top:400px;font-size:170px;width:880px;overflow-wrap:anywhere}
 /* inzet */
