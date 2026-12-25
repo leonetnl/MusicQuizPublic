@@ -6,6 +6,7 @@ import { theme, centre, leen, DECENNIA } from './bg.js';
 import * as tube from './tube.js';
 import { icon } from './icons.js';
 import { Jukebox } from './jukebox.js';
+import { volledigScherm } from './scherm.js';
 
 gsap.registerPlugin(Flip, CustomEase);
 CustomEase.create('klap', 'M0,0 C0.1,0.9 0.2,1.12 0.4,1.04 0.6,0.98 0.8,1 1,1');
@@ -495,6 +496,7 @@ $('#gate').onsubmit = e => {
     if (m.t === 'event' && S) { if (m.e === 'join') sfx.join(); if (m.e === 'answered') sfx.answered(); if (m.e === 'buzz') sfx.buzz(); if (m.e === 'wrong') { sfx.wrong(); if (S.auto) typte(m.id, m.zei); } if (m.e === 'adjust') toast(m.id, m.d); }
   } });
 };
+const wisselScherm = volledigScherm({ knop: $('#vol'), melding: $('#vol-msg'), wijzig: fit });
 addEventListener('keydown', e => {
   if (!S || e.target.tagName === 'INPUT' || e.repeat) return;
   const k = e.key.toLowerCase();
@@ -502,7 +504,7 @@ addEventListener('keydown', e => {
   if (k === 'p') net.send({ t: 'show', screen: S.screen === 'pauze' ? null : 'pauze' });
   if (k === 'r') net.send({ t: 'replay' });
   if (k === 'g' || k === 'x') net.send({ t: 'judge', ok: k === 'g' });
-  if (k === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (k === 'f' && !e.metaKey && !e.ctrlKey) wisselScherm(); // Ctrl+Cmd+F is van de browser zelf
 });
 let idle; addEventListener('mousemove', () => { document.body.classList.add('wake'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.remove('wake'), 2000); });
 navigator.wakeLock?.request('screen').catch(() => {});
