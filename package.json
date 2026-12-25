@@ -7,6 +7,7 @@
   "description": "Kerst-muziekquiz: tv-scherm, telefoons en quizmaster-afstandsbediening",
   "scripts": {
     "start": "node server/index.js",
+    "nieuw": "node dev/start-nieuw.js",
     "demo": "node dev/start-demo.js",
     "controle": "node --watch dev/start-controle.js",
     "test": "node --test"
